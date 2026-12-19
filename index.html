@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دوم — ترتيب القراءة الكامل</title>
+<meta name="description" content="ترتيب قراءة دكتور دوم من 1962 لحد 2025، مع لينكات القراءة العربية والملخص العربي الكامل للي مش مترجم.">
+<meta name="theme-color" content="#070809">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#070809; --bg-2:#0b0d0f; --card:#101315; --card-2:#14181a;
+  --line:rgba(232,228,218,.09); --line-2:rgba(232,228,218,.16);
+  --green:#38c98c; --green-deep:#0f4c37; --gold:#c9a24a;
+  --bone:#ece8de; --muted:#98a1a6; --muted-2:#6f787d;
+  --head:'Noto Kufi Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(18px,4.5vw,40px);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--bone);font-family:var(--body);
+  font-weight:400;line-height:1.85;font-size:clamp(15px,1.05vw + 12px,17px);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.35;margin:0;font-weight:700}
+
+/* ---------- progress ---------- */
+#bar{position:fixed;inset-block-start:0;inset-inline-start:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--green),var(--gold));z-index:100;box-shadow:0 0 14px rgba(56,201,140,.5)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;z-index:-3;background:url('cover-06.jpg') center 22%/cover no-repeat;
+  filter:grayscale(.35) brightness(.42) contrast(1.05);transform:translate3d(0,var(--py,0),0) scale(1.06);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:
+   radial-gradient(120% 80% at 80% 0%,rgba(56,201,140,.16),transparent 55%),
+   radial-gradient(100% 70% at 10% 100%,rgba(201,162,74,.10),transparent 60%),
+   linear-gradient(to top,var(--bg) 4%,rgba(7,8,9,.72) 45%,rgba(7,8,9,.35) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+.hero-in{position:relative;padding:0 var(--pad) clamp(44px,9vh,90px);width:100%;max-width:1080px;margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.22em;
+  color:var(--green);text-transform:uppercase;font-weight:600;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--green))}
+.hero h1{font-size:clamp(38px,10.5vw,86px);font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 10%,#cfd6d2 55%,#8d9691 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+.hero h1 em{font-style:normal;display:block;color:transparent;
+  background:linear-gradient(180deg,var(--green) 0%,#1d7a56 100%);-webkit-background-clip:text;background-clip:text}
+.lede{max-width:52ch;color:#c3c9c6;font-weight:300;font-size:clamp(15px,1.2vw + 11px,18.5px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--muted);font-size:13.5px}
+.hero-meta b{color:var(--bone);font-weight:600}
+.scroll-cue{position:absolute;inset-block-end:18px;inset-inline-start:50%;transform:translateX(-50%);
+  color:var(--muted-2);font-size:11px;letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue span{width:1px;height:34px;background:linear-gradient(var(--green),transparent);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,9vw,110px) var(--pad)}
+.wrap{max-width:1080px;margin-inline:auto}
+.sec-head{margin-bottom:clamp(34px,5vw,58px);max-width:70ch}
+.sec-num{font-family:var(--head);font-size:12px;color:var(--green);letter-spacing:.28em;margin-bottom:14px;display:block}
+.sec-head h2{font-size:clamp(26px,5.4vw,44px);font-weight:800;letter-spacing:-.015em}
+.sec-head p{color:var(--muted);margin:16px 0 0;font-weight:300;max-width:62ch}
+
+/* ---------- order cards ---------- */
+.items{display:grid;gap:clamp(18px,2.6vw,26px)}
+.item{position:relative;display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:clamp(16px,2.6vw,30px);
+  background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--line);
+  border-radius:18px;padding:clamp(14px,2vw,20px);overflow:hidden;transition:border-color .45s,transform .45s}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
+  background:radial-gradient(90% 60% at 100% 0%,rgba(56,201,140,.09),transparent 60%);opacity:0;transition:opacity .45s}
+.item:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.item:hover::after{opacity:1}
+.cover{position:relative;border-radius:11px;overflow:hidden;background:#000;box-shadow:0 18px 40px -18px #000,0 0 0 1px rgba(255,255,255,.06)}
+.cover img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.item:hover .cover img{transform:scale(1.045)}
+.cover .num{position:absolute;inset-block-start:8px;inset-inline-start:8px;font-family:var(--head);font-size:12px;
+  font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(7,8,9,.72);color:var(--green);
+  border:1px solid rgba(56,201,140,.35);backdrop-filter:blur(6px)}
+.item-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.item h3{font-size:clamp(17px,2.6vw,23px);font-weight:700;letter-spacing:-.01em}
+.item h3 span{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted-2);
+  font-weight:400;letter-spacing:.04em;margin-top:6px;direction:ltr;text-align:start}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--gold);font-weight:500}
+.desc{color:#c6ccc9;font-weight:300;margin:12px 0 0;font-size:14.5px;line-height:1.9}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+  padding:9px 15px;border-radius:10px;border:1px solid var(--line-2);color:var(--bone);
+  transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;will-change:transform}
+.btn svg{width:13px;height:13px;opacity:.85;flex:none}
+.btn:hover{transform:translateY(-2px);border-color:rgba(56,201,140,.5);box-shadow:0 10px 24px -14px rgba(56,201,140,.7)}
+.btn.ar{background:linear-gradient(180deg,rgba(56,201,140,.18),rgba(56,201,140,.08));
+  border-color:rgba(56,201,140,.45);color:#bdf3d8}
+.btn.ar:hover{background:linear-gradient(180deg,rgba(56,201,140,.3),rgba(56,201,140,.14))}
+.btn.en{color:#cfd5d2}
+.btn .tag{font-size:10.5px;letter-spacing:.12em;color:var(--muted-2);font-weight:600}
+
+/* ---------- note ---------- */
+.note{margin-top:clamp(26px,4vw,40px);display:flex;gap:14px;padding:18px 20px;border-radius:14px;
+  background:rgba(201,162,74,.06);border:1px solid rgba(201,162,74,.22);color:#d8d2c4;font-size:13.5px;font-weight:300;line-height:1.9}
+.note b{color:var(--gold);font-weight:600}
+.note .ic{color:var(--gold);flex:none;font-size:16px;line-height:1.6}
+
+/* ---------- summaries ---------- */
+.sum-bg{background:
+  radial-gradient(90% 60% at 50% 0%,rgba(56,201,140,.07),transparent 60%),
+  linear-gradient(180deg,var(--bg),#090b0c 60%,var(--bg))}
+.group{margin-top:clamp(30px,4.5vw,48px)}
+.group-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.group-head h3{font-size:clamp(18px,3vw,24px)}
+.group-head .sub{font-size:12.5px;color:var(--muted-2);direction:ltr}
+.group-head .count{margin-inline-start:auto;font-size:12px;color:var(--green);border:1px solid rgba(56,201,140,.3);
+  padding:3px 10px;border-radius:999px;background:rgba(56,201,140,.07)}
+.acc{border-top:1px solid transparent}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-head{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;color:inherit;
+  font-family:inherit;font-size:inherit;text-align:start;padding:18px 2px;cursor:pointer;transition:color .3s}
+.acc-head:hover{color:#fff}
+.chip{flex:none;font-family:var(--head);font-size:11.5px;font-weight:700;color:var(--green);
+  min-width:44px;text-align:center;padding:4px 8px;border-radius:8px;background:rgba(56,201,140,.1);
+  border:1px solid rgba(56,201,140,.24);direction:ltr}
+.acc-head .t{font-weight:500;font-size:clamp(14.5px,2.2vw,16.5px)}
+.acc-head .t small{display:block;font-size:12px;color:var(--muted-2);font-weight:300;margin-top:3px;direction:ltr;text-align:start}
+.plus{flex:none;margin-inline-start:auto;width:20px;height:20px;position:relative;opacity:.55}
+.plus::before,.plus::after{content:"";position:absolute;inset-block-start:50%;inset-inline-start:50%;
+  background:currentColor;transform:translate(-50%,-50%);transition:transform .35s,opacity .35s}
+.plus::before{width:13px;height:1.5px}
+.plus::after{width:1.5px;height:13px}
+.acc-item.open .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.acc-item.open .plus::before{background:var(--green)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.acc-inner{padding:0 2px 22px;color:#c2c8c5;font-weight:300;font-size:14.5px;line-height:1.95}
+.acc-inner p{margin:0 0 10px}
+.acc-inner p:last-child{margin:0}
+.acc-inner strong{color:#e9e5db;font-weight:600}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(40px,6vw,70px) var(--pad) calc(clamp(40px,6vw,70px) + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);text-align:center;color:var(--muted-2);font-size:12.5px}
+footer .alpha{font-family:var(--head);font-size:15px;color:var(--green);letter-spacing:.4em;margin-bottom:12px}
+footer p{margin:6px 0;font-weight:300}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero-bg{transform:none}
+  html{scroll-behavior:auto}
+  .scroll-cue span{animation:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:620px){
+  .item{grid-template-columns:minmax(104px,36%) 1fr;gap:14px;padding:12px}
+  .desc{font-size:13.5px;line-height:1.85}
+  .links{gap:7px}
+  .btn{padding:8px 12px;font-size:12.5px}
+  .hero-meta{font-size:12.5px;gap:8px 18px}
+}
+@media (max-width:400px){
+  .item{grid-template-columns:1fr}
+  .cover img{aspect-ratio:3/4}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <span class="kicker">مارفل · فيكتور فون دوم</span>
+    <h1>دوم<em>الترتيب الكامل</em></h1>
+    <p class="lede">ثمان محطات من أول ظهور سنة ١٩٦٢ لحد ما حكم العالم سنة ٢٠٢٥ — مع كل لينك قراءة شغال، وملخص عربي كامل للأعداد اللي مفيش منها ترجمة.</p>
+    <div class="hero-meta">
+      <span><b>٨</b> محطات</span>
+      <span><b>١٧</b> عدد بملخص عربي</span>
+      <span><b>٨</b> لينكات قراءة</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span>انزل</div>
+</header>
+
+<main>
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">٠١ — الترتيب</span>
+      <h2>امشي على الترتيب ده</h2>
+      <p>الترتيب مصحح ومظبوط بالسنين وأسماء الكتّاب. كل محطة ليها غلافها الحقيقي ولينك يفتحلك القراءة على طول.</p>
+    </div>
+
+    <div class="items">
+
+      <!-- 01 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-01.jpg" alt="غلاف Fantastic Four رقم 5" loading="lazy" width="640" height="905">
+          <span class="num">01</span>
+        </div>
+        <div class="item-body">
+          <h3>Fantastic Four #5<span>1962 · Marvel</span></h3>
+          <p class="meta"><b>ستان لي</b> كتابة · <b>جاك كيربي</b> رسم</p>
+          <p class="desc">أول ظهور لدوم، والعدد اللي بدأ كل حاجة: ملك لاتفيريا بيخطف العيلة ويطلب منهم يرجعوا بالزمن يجيبوله كنز. القناع والعباية الخضراء وطريقة كلامه كلها اتولدت هنا. لو هتقرا حاجة واحدة عن الأصل، دي هي.</p>
+          <div class="links">
+            <a class="btn en" href="https://readcomiconline.li/Comic/Fantastic-Four-1961/Issue-5" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              اقرا العدد <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-02.jpg" alt="غلاف Books of Doom رقم 1" loading="lazy" width="640" height="971">
+          <span class="num">02</span>
+        </div>
+        <div class="item-body">
+          <h3>Books of Doom #1–6<span>2005–2006 · Marvel</span></h3>
+          <p class="meta"><b>إد بروبيكر</b> كتابة · <b>بابلو ريموندي</b> رسم</p>
+          <p class="desc">أصل الحكاية من الأول: طفولته في لاتفيريا، أمه الساحرة سينثيا، الفقر اللي حواليه، وأول خطوة على طريق السلطة. ستة أعداد مكتوبة زي سيرة حياة، وهتفهم بعدها ليه دوم بقى هو دوم.</p>
+          <div class="links">
+            <a class="btn en" href="https://readcomiconline.li/Comic/Books-of-Doom" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              كل الأعداد الستة <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-03.jpg" alt="غلاف Triumph and Torment" loading="lazy" width="640" height="984">
+          <span class="num">03</span>
+        </div>
+        <div class="item-body">
+          <h3>Doctor Strange &amp; Doctor Doom: Triumph and Torment<span>1989 · Marvel Graphic Novel</span></h3>
+          <p class="meta"><b>روجر ستيرن</b> كتابة · <b>مايك مينيولا</b> رسم</p>
+          <p class="desc">دوم بيعقد صفقة مع دكتور سترينج عشان ينزلوا الجحيم ويطلعوا روح أمه. قصة واحدة طويلة، وواحدة من أجمل رسومات مارفل في التمانينات. أول مرة تشوف دوم ضعيف ومحتاج حد، من غير ما يبقى أقل رهبة.</p>
+          <div class="links">
+            <a class="btn en" href="https://readcomiconline.li/Comic/Doctor-Strange-Doctor-Doom-Triumph-and-Torment/Full" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              اقرا القصة كاملة <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-04.jpg" alt="غلاف Fantastic Four Unthinkable" loading="lazy" width="640" height="972">
+          <span class="num">04</span>
+        </div>
+        <div class="item-body">
+          <h3>Fantastic Four vol. 3 #67–70 — Unthinkable<span>2003 · Marvel</span></h3>
+          <p class="meta"><b>مارك وايد</b> كتابة · <b>مايك ويرينجو</b> رسم</p>
+          <p class="desc">دوم بيسيب العلم خالص ويروح للسحر عشان يهزم ريد ريتشاردز، وبيمسك بنت ريد كجزء من خطته. من هنا بدأت فكرة «دوم الساحر» اللي كل حاجة بعد كده مبنية عليها. (اللستة اللي شوفتها كانت بتقول ١٩٩٧ — ده غلط، الأرك ده من ٢٠٠٣ والسلسلة نفسها بدأت ١٩٩٨.)</p>
+          <div class="links">
+            <a class="btn en" href="https://www.zipcomic.com/fantastic-four-1998-issue-67" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              ابدأ من #67 <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-05.jpg" alt="غلاف Avengers Time Runs Out" loading="lazy" width="640" height="968">
+          <span class="num">05</span>
+        </div>
+        <div class="item-body">
+          <h3>Avengers: Time Runs Out<span>2014–2015 · Marvel</span></h3>
+          <p class="meta"><b>جوناثان هيكمان</b> كتابة · <b>فنانون متعددون</b></p>
+          <p class="desc">الأفنجرز والنيو أفنجرز بيوصلوا للحظة انهيار الكون المتعدد، ودوم بيبقى جزء من الحل. ده مش أرك دوم لوحده، لكنه الباب اللي بيدخل منه Secret Wars — فاقراه كبداية الطريق.</p>
+          <div class="links">
+            <a class="btn en" href="https://readcomiconline.li/Comic/Avengers-Time-Runs-Out" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              السلسلة كاملة <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-06.jpg" alt="غلاف Secret Wars 2015 رقم 1" loading="lazy" width="640" height="971">
+          <span class="num">06</span>
+        </div>
+        <div class="item-body">
+          <h3>Secret Wars #0–9<span>2015 · Marvel</span></h3>
+          <p class="meta"><b>جوناثان هيكمان</b> كتابة · <b>إيساد ريبيك</b> رسم</p>
+          <p class="desc">الأكوان بتتصادم، ودوم بيطلع من الفوضى إله بيحكم عالم واحد مبني على شظايا. أهم أرك في تاريخ الشخصية، واللي كل حاجة بعده بتتعامل معاه. (#0 عدد تمهيدي صغير — لو مش لاقيه، ابدأ من #1 عادي.)</p>
+          <div class="links">
+            <a class="btn ar" href="https://lekmanga.site/manga/secret-wars/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              اقرا #1–9 بالعربي <span class="tag">AR</span>
+            </a>
+            <a class="btn en" href="https://readcomiconline.li/Comic/Secret-Wars-2015" target="_blank" rel="noopener">
+              النسخة الإنجليزية <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-07.jpg" alt="غلاف Infamous Iron Man رقم 1" loading="lazy" width="640" height="972">
+          <span class="num">07</span>
+        </div>
+        <div class="item-body">
+          <h3>Infamous Iron Man #1–12<span>2016–2017 · Marvel</span></h3>
+          <p class="meta"><b>بريان مايكل بينديس</b> كتابة · <b>أليكس ماليف</b> رسم</p>
+          <p class="desc">بعد Secret Wars، دوم بيقرر إنه بقى شخص تاني، بيلبس درع آيرون مان ويحاول يصلح الدنيا. المشكلة إن محدش مصدقه: شيلد عايزة تقبض عليه، الشرير عايزين يقتلوه، وأمه اللي ماتت بترجع. مفيش منه نسخة عربية — الملخص الكامل عدد عدد تحت.</p>
+          <div class="links">
+            <a class="btn en" href="https://readcomiconline.li/Comic/Infamous-Iron-Man" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              الـ ١٢ عدد <span class="tag">EN</span>
+            </a>
+            <a class="btn ar" href="#summaries">
+              الملخص العربي
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 -->
+      <article class="item reveal">
+        <div class="cover">
+          <img src="cover-08.jpg" alt="غلاف One World Under Doom رقم 1" loading="lazy" width="640" height="984">
+          <span class="num">08</span>
+        </div>
+        <div class="item-body">
+          <h3>One World Under Doom #1–9<span>2025 · Marvel</span></h3>
+          <p class="meta"><b>ريان نورث</b> كتابة · <b>آر بي سيلفا</b> رسم</p>
+          <p class="desc">دوم بقى الساحر الأعظم، وبعدين أعلن نفسه إمبراطور على الأرض كلها. الأفنجرز وفانتاستيك فور بيهاجموه، والقصة بتسأل سؤال واحد: لو الطاغية بيحكم أحسن من الديمقراطية، تعمل إيه؟ عربي لحد #4، و#5–#9 ملخصين تحت.</p>
+          <div class="links">
+            <a class="btn ar" href="https://arcomixverse.blogspot.com/p/one-world-under-doom-2025.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              اقرا #1–4 بالعربي <span class="tag">AR</span>
+            </a>
+            <a class="btn en" href="https://readcomiconline.li/Comic/One-World-Under-Doom" target="_blank" rel="noopener">
+              #5–9 بالإنجليزي <span class="tag">EN</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note reveal">
+      <span class="ic">◈</span>
+      <span><b>ملاحظة:</b> الترجمات العربية دي كلها شغل فانز (Fan Translations) ومش رسمية، والمواقع فيها إعلانات. عدد <b>Secret Wars #0</b> بالعربي موجود على عرب كوميكس بس ومحتاج حساب مجاني. والنسخ الإنجليزية على مواقع قراءة غير رسمية برضه — لو عايز الدعم الرسمي، مارفل أنليمتد عندها الأعداد دي كلها باشتراك.</span>
+    </div>
+  </div>
+</section>
+
+<section id="summaries" class="sum-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">٠٢ — اللي مش مترجم</span>
+      <h2>ملخص عربي عدد عدد</h2>
+      <p>سبعتاشر عدد مفيش منهم نسخة عربية: Infamous Iron Man كامل (١٢ عدد)، وOne World Under Doom من #5 لـ #9. كل عدد مكتوب لوحده — اللي بيحصل، مين بيظهر، وإزاي بينتهي.</p>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-head">
+        <h3>Infamous Iron Man</h3>
+        <span class="sub">2016–2017 · Bendis &amp; Maleev</span>
+        <span class="count">١٢ عدد</span>
+      </div>
+      <div class="acc" data-acc>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#1</span>
+            <span class="t">درع جديد<small>Infamous Iron Man #1</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>العدد بيفتتح بمشهد قديم: دوم في اجتماع مع الكابال، والهود بيسأله عن قصة سمعها — إنه نزل الجحيم ورجّع روح أمه. دوم بيأكد، وبعدين يبعت الهود للهند بضربة سحر عشان قلة الأدب.</p>
+            <p>في الحاضر، الشرير ديابلو خاطف ماريا هيل مديرة شيلد وعايز منها أكواد أسطول الهيليكارير. دوم بيظهر من العدم، بيوقف الضربة بسهولة، بيقضي عليه، وبعدين بينيم هيل ويمشي.</p>
+            <p>بعدها بيمر على دكتورة اسمها أمارا بيريرا في جامعة كامبريدج — باحثة عملها لفت نظره. وفي مختبر توني ستارك، ذكاء اصطناعي على شكل توني بيسأله بيعمل إيه، فيرد إنه قرر ياخد مكان آيرون مان. الدرع بيغلفه، وبعدها بآخر صفحة: أمه سينثيا بتراقبه من طاسة سحر — يعني هي عايشة.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#2</span>
+            <span class="t">بن جريم بيدوّر عليه<small>Infamous Iron Man #2</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>بن جريم — اللي بقى عميل شيلد — بيكسر باب سفارة لاتفيريا في واشنطن عشان يعرف مكان دوم، والسفير مش عارف حاجة.</p>
+            <p>في بوليفيا، دوم بيلاقي ماد ثينكر في معمله تحت الأرض، ويحاول يخوّفه إنه يشتغل لصالح البشر. ماد ثينكر بيرفض ويضربه برصاصة بترتد من مجال الحماية، وبعدين يطلق عليه جيش روبوتات — ودوم بيستخدمها كتجربة للدرع الجديد.</p>
+            <p>وفي كامبريدج، أمارا بتطلق عليه رصاص بالغلط لأنها بقت متوترة من تحقيقات شيلد، وبتعالجه بالسحر بعدها. وقبل ما يقدر يبعد عنها عشان يحميها، بن جريم بيكسر حيطة بيتها داخل عليه.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#3</span>
+            <span class="t">ليه بقى بطل<small>Infamous Iron Man #3</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>خناقة كاملة بين دوم وبن جريم: الدرع بيشتغل، ودوم بيرميه من الشباك، وبعدها بيفضلوا يتبادلوا الضرب لحد ما أمارا (اللي اتنقلت بغتة لحاجة زي قلعة في سويسرا) تطلع وتقاطعه.</p>
+            <p>هنا بيحصل أهم مشهد في السلسلة: دوم بيشرح ليه ساب لقب دكتور دوم. إنه لما بقى إله على Battleworld مكنش مرتاح، وإنه فهم إن الطمع في القوة المطلقة كان طريق غلط — فقرر يعمل العكس ويحمي بدل ما يغزو، زي ريد وتوني. أمارا بترد عليه بجملة قاسية: انت مش بتصلح غلطك، انت بس لقيت الشر مش مبسّطكش. وهو ملقاش رد.</p>
+            <p>وبآخر العدد، بن جريم بيدخل معمل دوم المدمر في لاتفيريا، والقشرة الصخرية اللي على جسمه بتبدأ تقع، وقدامه بتظهر سينثيا.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#4</span>
+            <span class="t">لاتفيريا<small>Infamous Iron Man #4</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>دوم بيسلّم نفسه على الهيليكارير عشان يتكلم مع ماريا هيل: عايزها تسحب بن جريم من قضيته وتسيب أمارا في حالها. ولما بيعرف إن بن في لاتفيريا، بيطير على طول.</p>
+            <p>في بلده، بيلاقي أطفال شايلين سلاح، بياخد منهم المسدسات بالمغناطيس ويقولهم يروحوا المدرسة. وبعدها بيتابع جيش مسلح بياخد صناديق من مخازن المدنيين، فيعاقب واحد منهم بلعنة تخليه يعيش كابوس في لوب، لحد ما يدلّه على الجنرال كاراديك.</p>
+            <p>كاراديك هو اللي دوم سيبه يحكم لاتفيريا. المواجهة بينهم قاسية: دوم بيوبخه على اللي عمله في البلد، وبيديله اسم أستاذة اسمها أنجيلا كرور تبقى مستشارة، ويأمره يسيب السلطة للناس. وبينما الكلام، انفجار في قلعة دوم بيستدعيه — وبيلاقي بن جريم جواها، وبيلاقي حاجة تانية كمان: وش أمه متعكس في قناع الدرع.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#5</span>
+            <span class="t">أمّه<small>Infamous Iron Man #5</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>بن جريم بيصحى في عيادة الهيليكارير، ومش فاهم إيه اللي حصل، ولما بيقول اسم سينثيا هيل بتتفاجئ. وبعدها بيدرك حاجة تزعجه: دوم أنقذ حياته.</p>
+            <p>الفلاش باك: دوم بيواجه سينثيا في معمله، بيجرب يهاجمها بالسحر وهي بتصد، ويطلب منها دليل إنها فعلاً أمه — بكل الطرق، العلمية والسحرية. وهي بتقول له إنها رجعت دلوقتي لأنه بقى حاجة تفتخر بيها، وإنها كانت بتخجل من إنه دكتور دوم. لما عاوزت تقتل بن جريم، دوم أقنعها تسيبه.</p>
+            <p>وفي الآخر، وهي بتقول له إنها بتحبه، هو بيهاجمها تاني — فهي بتختفي. بعدها بيحكي لأمارا اللي حصل، وأمارا بتقوله إنها مش هتقدر تساعده، لأنها مش قادرة تصلح نفسها أصلاً.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#6</span>
+            <span class="t">الويزارد<small>Infamous Iron Man #6</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>أول مشهد فلاش باك لأيام الجامعة: ريد بيحاول يساعد فيكتور في جهازه اللي بيوصل بيه لأمه، وفيكتور بيذله قدام بن جريم. المشهد ده هو أصل كل حاجة بينهم.</p>
+            <p>في الحاضر، دوم بيهاجم الويزارد في معمله. الويزارد بيلعب عليه: بيركّبله قرصين مضادين للجذب في الجزمة ويطلّعه للسما، ودوم بيضطر يطرد الجزمة وينزل بالريبالسرز. وفي وسط الخناقة، دوم بيتجمّد لحظة — بيشوف رؤية لمستقبل تكنولوجي — فالويزارد بيستغل الفرصة ويضربه.</p>
+            <p>ومشهد تاني: سينثيا بتتفرج مع ذا ميكر (ريد الشرير من كون تاني)، وميكر بيقنعها تلتزم بالخطة. وبعدها شارون كارتر بتحاصر دوم بفرقة هالكبوستر، وريه ويليامز (Ironheart) بتشوف الخبر في التليفزيون وتلبس الدرع.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#7</span>
+            <span class="t">الشرير بيتجمعوا<small>Infamous Iron Man #7</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>الويزارد بيجمع مجموعة شرير في بار اسمه هيربي، وبيقولهم إن دوم بقى «مستقيم». الهود بيقترح تحالف لقتله، وجيزو بيذكّره بفشله قبل كده. وقبل ما يتفقوا، دوم بينزل عليهم من السقف وبيضربهم كلهم.</p>
+            <p>ريكير — واحد منهم — بيهرب، ودوم بيسيبه يهرب عن قصد ويبعت معاه رسالة: «أنا موجود، وهصلّح الدنيا». ريكير بيسلّم نفسه لشيلد، وبن جريم بيكتشف إن كل اللي دوم ضربهم عايشين — وده اللي بيقفل عقله أكتر.</p>
+            <p>وفي أوضته في مانهاتن، بن جريم بيلاقي دوم قاعد على السفرة بياكل. دوم بيعتذر له بصدق عن كل اللي عمله فيه وفي ريد وسو، ويقول له إنه مش هيسلّم نفسه لأنه يقدر يعمل أكتر من بره. ولما بن بيسأله عن سينثيا، دوم بيقول إنه مش عنده إجابة. وبعد ما يمشي، بن بيلاقي حد تاني قاعد على السفرة: ذا ميكر.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#8</span>
+            <span class="t">Ironheart<small>Infamous Iron Man #8</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>ريه ويليامز بتروح قلعة دوم في لاتفيريا وتقوله إنه مينفعش يبقى آيرون مان. دوم بيستقبلها بهدوء غريب، وبيسألها ترجع MIT، وبيحكيلها عن «رحلة الرؤية» عند قبائل أمريكية قديمة: شاب بيروح الجبال يعذّب نفسه لحد ما يشوف رؤية لمستقبله.</p>
+            <p>وبيقولها إنه شاف رؤية لمستقبل تكنولوجي متقدم، ورجع القلعة يحاول يوصلها تاني بالتأمل. وبعدين بيطلب منها حاجة غريبة: يضربه. هي بترفض في الأول، بعدين بتضربه بالريبالسرز لحد ما الرؤية ترجعله.</p>
+            <p>وفي نفس الوقت، ذا ميكر قاعد مع بن جريم في الأوضة، وبيحكيله قصة، وبعدها بيطلب منه طلب واحد: يقتل فيكتور فون دوم.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#9</span>
+            <span class="t">القبض عليه<small>Infamous Iron Man #9</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>في الرؤية، توني ستارك العجوز — بقناع وعين أجاموتو ولبس الساحر الأعظم — بيحذّر فيكتور إنه لازم يبطل يبقى آيرون مان قبل ما «هما» يجوا له. الرؤية بتتلاشى، ودوم بيصرخ وينهار قدام ريه.</p>
+            <p>بن جريم و جوني ستورم بيتقابلوا في مطعم، وبيتكلموا عن ريد وسو المفقودين، وعن إن دوم بقى بطل، وإنهم بقوا من غير برج باكستر. وبعدين شيلد بتقول لبن إن دوم في الحجز عندهم.</p>
+            <p>على الهيليكارير، عميلة اسمها تشيلسي — متحكَّم فيها من سينثيا — بتدخل تقتل دوم وتضرب زمايلها. سينثيا بتظهر، بتمنع الحراس كلهم، وبتوقّع الهيليكارير في البحر. وآخر مشهد: فيكتور بيصحى في أوضة عند أمه، وهي بتقوله إنها جابتله حاجة تستاهل إنه يشوفها.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#10</span>
+            <span class="t">التَمزّق<small>Infamous Iron Man #10</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>فلاش باك لطفولة فيكتور: سينثيا واقفة قدام بينتاجرام وماسكة أرنب، وبتشرح لابنها إنها بتشتغل بطاقة تفوق فهم أهل القرية، وبتطلب منه يساعدها تستدعي الإله القديم شثون — وبتحطّ في إيده السكينة. فيكتور بيبص في عين الأرنب، بيسقط السكينة، فبتسميه جبان.</p>
+            <p>في الحاضر، سينثيا واخدة فيكتور في «التير» — بُعد برّه الكون المتعدد — وبتعلمه طريقة سحر بتقوّي الجسم بدل ما تضعفه، وبتقنعه إنه مش سجين عندها. وفي نفس الوقت بن جريم بيدوّر في قلعة دوم، بيلاقي صورة قديمة له هو وريد وفيكتور في الجامعة، وطفل لاتفيري بيقوله إن الناس عاوزة اللورد دوم يرجع.</p>
+            <p>وبينما فيكتور بيكرر التعويذة، بيلاحظ حد واقف ورا سينثيا: ذا ميكر، اللي بيسألها ليه جابت فيكتور هنا. وعلى الأرض، آيرون مان بيرتطم بحيطة جنب بن جريم ويصرخ فيه: اجرى.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#11</span>
+            <span class="t">P.E.G.A.S.U.S.<small>Infamous Iron Man #11</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>دوم محتجز في خزنة تحت منشأة Project P.E.G.A.S.U.S.، ودكتور سترينج بيزوره. دوم بيقول له إنه مش هيهرب — الباب سحري ومقفول، وهو بيحاول يعمل الصح. سترينج بيرد بإن سجله كله كان «دوم عامل حاجة تانية من ورا».</p>
+            <p>الاتنين بيتأملوا وينتقلوا للسطح النجمي، وهناك سترينج بيقول له الحقيقة اللي هو حاسس بيها: واحد من الناس اللي حواليه — أمه، بن جريم، أو ريد — مش هو اللي بيقول إنه هو. دوم بيحكيله عن لقاءه بميكر في التير وإنه مش مقتنع إنه ريد الحقيقي.</p>
+            <p>وبرّه، ميكر بيوصل للمنشأة بصفته ريد ريتشاردز. لما بيتكشف، بيولّع ويحارب شيلد وبن جريم، وبعدين بياخد شكله الحقيقي: <strong>ميفيستو</strong>. هدفه إنه يوقف دوم عن إنه ينقذ روحه.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#12</span>
+            <span class="t">ميفيستو<small>Infamous Iron Man #12</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>ميفيستو بيوقف المشهد ويكلم القارئ مباشرة: بيقول إنه هو اللي كان بيلعب دور ريد، وإن سينثيا اللي فيكتور شافها كانت مجرد شبح اتعمل عشان يعذبه نفسيًا. وهو مستغرب إن سترينج بيحارب معاه، ومتأكد إن روح فيكتور هتبقى له في الآخر.</p>
+            <p>المعركة بتبدأ بجد: دوم وسترينج بيتنسقوا في الضرب، وميفيستو بيرفع دوم من رقبته ويتنمّر عليه، لحد ما دوم بيضربه بشعاع من صدره ويطرده. بين الرماد، سينثيا بتظهر لحظة وبتختفي قبل ما إيديهم تتلامس.</p>
+            <p>دوم بيشتري حريته من شارون كارتر بوعد: جزيرة علمية لهيدرا في البرازيل. وبن جريم بيرفض سيبه، فدوم بيبعته — مش بيعاقبه — لشقة في أمستردام مع ورقة مكتوب عليها إنها هدية وياخد أجازة. آخر مشهدين: فيكتور بيدمّر قواعد هيدرا في البرازيل، والشرير اللي حبسهم في ريكرز بيتفقوا على الانتقام، وأمارا بيريرا بتعرف من الدكتور إنها حامل.</p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <div class="group-head">
+        <h3>One World Under Doom</h3>
+        <span class="sub">2025 · Ryan North &amp; R.B. Silva</span>
+        <span class="count">#5–#9</span>
+      </div>
+            <div class="acc" data-acc>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#5</span>
+            <span class="t">دوم ضد دومامو<small>One World Under Doom #5</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>دوم كان نفي أبطال الأرض برّه الوجود عشان محدش يقدر يقف قصاده، فجه دومامو — سيد البُعد المظلم — وقرر ياخد الكوكب. دوم اضطر يرجّع الأبطال من المنفى ويطلب منهم يحاربوا معاه، وهم قبلوا لأن دومامو أخطر من أي خلاف بينهم وبينه.</p>
+            <p>الخطة: الساحرة القرمزية تقطع صلة دومامو بالبُعد المظلم، والباقي يشغلوه بالمعركة، ودوم يستعيد عين أجاموتو ويستخدمها عشان يستعيد سحره. وفي الآخر بيسجن دومامو في البُعد المظلم بتعاويذ مربوطة بالأرض نفسها: هيفضل محبوس طول ما الأرض تحت حكم دوم. يعني خلاصه بقى رهينة استمرار حكمه.</p>
+            <p>بعد المعركة، الناس بتشكره تاني، وفيه أبطال بدأوا يقتنعوا إنه فعلاً بيعمل خير. ثور بيقول علنًا إن دوم يمكن يكون أحسن اختيار للأرض، وقارنه بأودين. آيرون مان و سكويرل جيرل اتصدّوا للكلام ده. وفي الآخر ماريا هيل بتظهر وتقول إن دوم مخبّي حاجة «هتاخدنا كلنا».</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#6</span>
+            <span class="t">المناظرة<small>One World Under Doom #6</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>ريد ريتشاردز بيتحدى دوم علنًا في مناظرة على الهوا مباشر، والشرط: لو ريد كسب، دوم يتنازل عن حكم الأرض. دوم بيقبل وبيزوّد الرهان من نفسه.</p>
+            <p>ريد بيحاول يضربه في نقطة Blood Hunt: إن دوم عرف هجوم مصاصي الدماء قبلها وساب ناس تموت. دوم بيرد بحكاية عن تشرشل وإنه عرف بهجوم اليابان على أمريكا وسكت، وبرّرها بإن القرارات المستحيلة هي شغل القادة. وبعدين بيمشي على كل أبطال الأرض واحد واحد: ستارك، بانثر، ستورم، هانك بيم، الإكس مين — وبيقول إنهم كلهم عندهم القدرة يغيّروا العالم ومحدش عمل، وإن ريد هو أكبر خيبة فيهم.</p>
+            <p>وفي نفس الوقت، الساحرة القرمزية وسو ستورم و بلاك ويدو دخلوا لاتفيريا من ثغرة في الحاجز السحري. لقوا المدن مليانة ناس بتتمشى، وبعدين اكتشفوا إنها مجرد إسقاطات ضوء: البلد فاضي، وفيه مبنى ضخم جوّه ملايين اللاتفيريين محبوسين في حاويات وروحهم بتتحلب لصالح سحر دوم.</p>
+            <p>ريد قطع المناظرة وعرض التسجيل على العالم كله. دوم اعترف — وقال إنه مستعد يضحي بمليون واحد كمان عشان المدينة الفاضلة. ريد سأله السؤال اللي خلّص كل حاجة: «لو ده كله مبرر، يا فيكتور، ليه بتخفيه؟» دوم سكت، وبعدين قطع البث.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#7</span>
+            <span class="t">دوم ضد الكل<small>One World Under Doom #7</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>العالم انقسم بعد الاعتراف: نص الناس شايفه مجرم، ونص مصدّق إن اللاتفيريين «تطوّعوا». دوم وأتباعه قمعوا المظاهرات باسم الخيانة، وبيوت أبطال معروفين اتهجمت بقنابل في البريد، وقنوات موالية نشرت عناوينهم.</p>
+            <p>الأفنجرز وفانتاستيك فور والإكس مين هجموا على قلعة دوم في هجوم واحد منسّق، بخطط من ملفات شيلد السرية اللي ماريا هيل سربتها. دوم كان راكب ديناصور (T-Rex) وبيدافع، بس الضربات المشتركة كانت بتحاصره. وفاليريا ريتشاردز كانت بتتفرج على التليفزيون مع أخواتها في مزرعة، ومش مصدّقة إن الأبطال هيكسبوا.</p>
+            <p>ريد سحبه للسطح النجمي، وظهر بشكل «العالم الأعظم»: عالم سحر مبني على العلم، اتعلمه عشان يبقى ند لدوم. المشكلة إنه كان بيستخدم تعاويذ دوم نفسه، فدوم كان بيفكها كلها، وفي الآخر بعته لبُعد كسري لا نهائي ولفّه على نفسه. ريد رجع مهترئ وطلب الرحمة. دوم ضربه بنار خضراء وقال له إنه مش هيموت، «بس مش أكتر من كده».</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#8</span>
+            <span class="t">الإرادة<small>One World Under Doom #8</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>فاليريا بتبني جهاز إرسال بيرنّ على درع دوم، فبتوصل لعقله وتقابله في شكل نجفي. بتحاول تقنعه يتنازل: انت قلت إنك عايز المجد، واللي بشوفه إنك بس بتحاول تثبت إنك مش غلط. دوم بيرفض، ويقول إن اللي بيتظاهروا ضده أقلية عنيفة، وإن الناس هتقبل في الآخر.</p>
+            <p>المعركة على الأرض اتوسّعت: كل الأبطال بيضربوا في نفس الوقت، ودوم بيستخدم سحر الفوضى عشان يقطع قوة الموتانتس مؤقتًا (زي ما الساحرة القرمزية عملت قبل كده). وفي اللحظة الحرجة، برين درين بيساعد ريد المصاب إنه يحوّل طاقة كل الأبطال لسلاح Beta Ray Bill، وبن جريم بياخد المطرقة ويضرب دوم بيها — وبيطيّره في قلعته. وبرضه دوم لسه واقف.</p>
+            <p>آخر حاجة عملها: فجّر درعه لملايين شظية سحرية منتشرة في أرض المعركة، جرحت كل الأبطال. وبعدين شاف فاليريا — اللي كانت وصلت وسط المعركة — واحدة من الشظايا خدتها. العدد بيقفل على المنظر ده.</p>
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-head" type="button">
+            <span class="chip">#9</span>
+            <span class="t">النهاية<small>One World Under Doom #9</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+          <div class="acc-panel"><div class="acc-inner">
+            <p>فاليريا ماتت، ودوم بيحكي الحكاية لها كأنها حدوتة. بيروح للفيشانتي يطلب رجوعها، ويرفضوا لأنهم مالهمش دعوة غير بالواجب ونتايجه. فبيروح لأقوى كيان يعرفه: المحكمة الحيّة (Living Tribunal)، ويسمح لها تبص في روحه عشان تعرف دافعه الحقيقي.</p>
+            <p>المحكمة لقت تحت الغضب والذنب والطمع حاجة واحدة تستاهل: حب. فرجّعت فاليريا للحياة قدام عيلتها. التمن؟ دوم خسر كل ألقابه وقواه — بما فيها الساحر الأعظم — وخسر حياته هو كمان.</p>
+            <p>إمبراطوريته وقعت في يوم، والدول رجّعت حدودها والجنسيات اللي اتمنحت في عهده، والناس اتقسمت تاني. دوم زار ريد في معملته، واتكلموا عن اللي حصل، وبعدين قال له إنه بيموت، وطلب منه طلب — ريد رفض على طول. دوم اختفى، والقناع وقع، وجوّاه وصيته مكتوبة: ريد هو المنفّذ، ولاتفيريا بقت على قفا من يشيل. وريد قافل العدد بشتيمة.</p>
+            <p>وآخر مشهد: الساحرة القرمزية بتطلع من مراية سحرية، وبتاخد عين أجاموتو وعباية سترينج — رموز الساحر الأعظم — وهي بتقول إنها ناوية تعمل مشكلة.</p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="alpha">ALPHA</div>
+  <p>دليل قراءة غير رسمي · أعداد مارفل ملك مارفل كوميكس</p>
+  <p>الملخصات مكتوبة بكلماتنا، ومفيش هنا أي صفحات من الكوميكس نفسه</p>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  var heroBg=document.querySelector('.hero-bg');
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      var y=window.scrollY||h.scrollTop;
+      bar.style.width=(max>0?(y/max*100):0)+'%';
+      if(heroBg && y<window.innerHeight*1.2){
+        heroBg.style.setProperty('--py',(y*0.22)+'px');
+      }
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var revealEls=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    revealEls.forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,6)*40)+'ms'; io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  [].forEach.call(document.querySelectorAll('[data-acc]'),function(acc){
+    acc.addEventListener('click',function(ev){
+      var head=ev.target.closest('.acc-head');
+      if(!head) return;
+      var item=head.parentElement;
+      var panel=item.querySelector('.acc-panel');
+      var isOpen=item.classList.contains('open');
+      [].forEach.call(acc.querySelectorAll('.acc-item.open'),function(other){
+        if(other===item) return;
+        other.classList.remove('open');
+        other.querySelector('.acc-panel').style.maxHeight='0px';
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        panel.style.maxHeight='0px';
+      } else {
+        item.classList.add('open');
+        panel.style.maxHeight=panel.scrollHeight+'px';
+      }
+    });
+  });
+
+  window.addEventListener('resize',function(){
+    [].forEach.call(document.querySelectorAll('.acc-item.open .acc-panel'),function(p){
+      p.style.maxHeight=p.scrollHeight+'px';
+    });
+  });
+})();
+</script>
+</body>
+</html>
